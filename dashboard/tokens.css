@@ -1,0 +1,69 @@
+/* Photo sorter theme: one dark look. Ink black and a muted ink navy, ivory text, stone for what is
+   secondary and one bronze taupe for the main action. Serif headlines, Segoe UI for the rest. */
+:root {
+  color-scheme: dark;
+  --ink-black: #06070b;
+  --navy: #0e121e;
+  --navy-2: #151a29;           /* a raised navy: fields, hovered rows */
+  --navy-3: #1d2335;           /* edges where a surface needs one */
+  --ivory: #f3eee7;
+  --stone: #a29d97;
+  --bronze: #a8937a;
+  --bronze-hi: #c9b8a1;
+  --on-bronze: #10131c;
+
+  /* roles */
+  --paper: var(--ink-black);
+  --surface: var(--navy);
+  --hover: var(--navy-2);
+  --hair: var(--navy-3);
+  --border: var(--navy-3);
+  --chip-border: #2b3247;
+  --track: var(--navy-2);
+  --ink: var(--ivory);
+  --ink-2: #d8d2c9;
+  --ink-3: var(--stone);
+  --faint: var(--stone);
+  --accent: var(--bronze);
+  --accent-hi: var(--bronze-hi);
+  --accent-tint: #a8937a24;
+  --warn: var(--bronze-hi);
+  --warn-tint: #c9b8a11a;
+  --shadow-lift: 0 24px 60px -24px #000c;
+
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --serif: "Sitka Display", "Sitka", Constantia, Georgia, serif;
+  --ease: cubic-bezier(0.22, 0.61, 0.2, 1);
+  --ease-out: cubic-bezier(.2, .7, .1, 1);
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 300ms;
+  --dur-4: 420ms;
+  --stagger: 35ms;
+  --r-btn: 3px;
+  --r-sm: 3px;
+  --r: 4px;
+  --r-lg: 4px;
+  --z-nav: 20;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+  --top: 72px;
+  --gutter: 40px;
+  font-family: var(--font);
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+}
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+button, a { transition: background var(--dur-1) ease, color var(--dur-1) ease, border-color var(--dur-1) ease; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--bronze); color: var(--on-bronze); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; }
+@keyframes mx-rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes mx-fade { from { opacity: 0; } }
+.mx-rise { animation: mx-rise var(--dur-4) var(--ease-out) backwards; animation-delay: calc(min(var(--i, 0), 12) * var(--stagger)); }

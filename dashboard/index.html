@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photo sorter</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='3' fill='%2306070b'/%3E%3Crect x='5' y='7' width='11' height='13' rx='1' fill='%23a8937a'/%3E%3Crect x='8' y='4' width='11' height='13' rx='1' fill='%23f3eee7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-mode="loading">
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="topbar">
+  <span class="mark">photo sorter</span>
+  <span class="status" id="pill"><span class="dot"></span><span id="pilltext">Loading</span></span>
+  <span class="sample" id="sample" hidden>Sample data</span>
+  <span class="spacer"></span>
+  <button class="link" id="btnFolders">Edit folders</button>
+  <button class="link" id="btnHistory" hidden>History</button>
+  <button class="link" id="btnQuit">Quit</button>
+</header>
+
+<section class="opening" id="opening" aria-labelledby="openingTitle">
+  <h1 id="openingTitle">Chaos in.<br>Albums out.</h1>
+  <p class="lede">Pick a folder. See where every photo would go. Nothing moves until you say so.</p>
+  <div class="steps" id="steps"></div>
+</section>
+
+<section class="result" id="result" aria-live="polite">
+  <div class="result-in" id="previewHero"></div>
+  <div class="result-in" id="doneHero">
+    <div class="r-words">
+      <h2><span id="bigN">0</span> <span id="bigWord">moved</span></h2>
+      <p id="bigF"></p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="r-acts" id="doneActs"></div>
+  </div>
+</section>
+<div class="stacks" id="stacks" role="group" aria-label="Folders"></div>
+
+<main class="app" id="app">
+  <div class="mx-title">
+    <h1 id="title">Photo sorter</h1>
+    <span class="mx-count" id="total" hidden>0</span>
+    <span class="mx-sub" id="source"></span>
+  </div>
+
+  <section class="mx-kpis" style="--n:6" aria-label="Counts">
+    <div class="mx-kpi"><h3>Files checked</h3><b id="k-checked">0</b><small id="k-checked-s">photos and videos</small></div>
+    <div class="mx-kpi"><h3 id="k-photos-h">Photos</h3><b id="k-photos">0</b><small id="k-photos-s">in folders</small></div>
+    <div class="mx-kpi"><h3 id="k-videos-h">Videos</h3><b id="k-videos">0</b><small id="k-videos-s">in folders</small></div>
+    <div class="mx-kpi"><h3>Folders</h3><b><span id="k-folders">0</span><span class="of">/<span id="k-ftotal">0</span></span></b><small id="k-folders-s">with files</small></div>
+    <div class="mx-kpi"><h3>Duplicates</h3><b id="k-dupes">0</b><small id="k-dupes-s">exact and similar</small></div>
+    <div class="mx-kpi"><h3>Set aside</h3><b id="k-aside">0 MB</b><small>in _Review, never deleted</small></div>
+    <div class="progress"><i id="bar"></i></div>
+  </section>
+
+  <section class="board">
+    <div class="col"><div class="col-h"><span>Photos</span><em id="pcount">0</em></div><div class="cards" id="photos"></div></div>
+    <div class="stage" id="stage">
+      <div class="panel" id="panel"></div>
+    </div>
+    <div class="col right"><div class="col-h"><span>Videos</span><em id="vcount">0</em></div><div class="cards" id="videos"></div>
+      <div class="col-h review-h"><span>Set aside</span><em id="rcount">0</em></div><div class="cards" id="review"></div></div>
+  </section>
+</main>
+
+<div id="sphere"></div>
+<div id="fly"></div>
+<canvas id="confetti"></canvas>
+<div id="overlay"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
